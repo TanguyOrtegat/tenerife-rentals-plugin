@@ -1,0 +1,146 @@
+/* Tenerife Rentals front-end styles: calendar + booking form. Uses the Oxygen global palette variables when present. */
+:root {
+	--tr-red: #FF385C;
+	--tr-red-dark: #E31C5F;
+	--tr-dark: #222222;
+	--tr-gray-700: #484848;
+	--tr-gray-500: #717171;
+	--tr-gray-200: #EBEBEB;
+	--tr-gray-100: #F7F7F7;
+	--tr-green: #22C55E;
+	--tr-green-soft: #E8F8EF;
+	--tr-radius: 12px;
+}
+
+/* ---------------- Calendar ---------------- */
+.tr-cal {
+	background: #fff;
+	border: 1px solid var(--tr-gray-200);
+	border-radius: var(--tr-radius);
+	padding: 16px;
+	max-width: 420px;
+}
+.tr-cal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+.tr-cal__title {
+	font-weight: 600;
+	color: var(--tr-dark);
+}
+.tr-cal__nav {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid var(--tr-gray-200);
+	background: #fff;
+	cursor: pointer;
+	color: var(--tr-dark);
+}
+.tr-cal__nav:hover { border-color: var(--tr-dark); }
+
+.tr-cal__grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+}
+.tr-cal__wd {
+	text-align: center;
+	font-size: 12px;
+	color: var(--tr-gray-500);
+	padding: 4px 0;
+}
+.tr-cal__pad { height: 38px; }
+.tr-cal__day {
+	height: 38px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--tr-green-soft);
+	color: var(--tr-dark);
+	font-size: 14px;
+	cursor: pointer;
+}
+.tr-cal__day:hover:not(:disabled) { outline: 2px solid var(--tr-dark); }
+.tr-cal__day--busy {
+	background: #FEE2E2;
+	color: #B91C1C;
+	text-decoration: line-through;
+	cursor: not-allowed;
+}
+.tr-cal__day--past {
+	background: transparent;
+	color: var(--tr-gray-500);
+	cursor: default;
+}
+.tr-cal__day--in,
+.tr-cal__day--out {
+	background: var(--tr-red);
+	color: #fff;
+	font-weight: 600;
+}
+.tr-cal__day--between {
+	background: #FFE4EA;
+	color: var(--tr-dark);
+}
+.tr-cal__foot {
+	display: flex;
+	gap: 16px;
+	margin-top: 12px;
+	font-size: 12px;
+	color: var(--tr-gray-700);
+	flex-wrap: wrap;
+}
+.tr-cal__legend { display: inline-flex; align-items: center; gap: 6px; }
+.tr-cal__dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.tr-cal__dot--free { background: var(--tr-green-soft); border: 1px solid var(--tr-green); }
+.tr-cal__dot--busy { background: #FEE2E2; border: 1px solid #FCA5A5; }
+.tr-cal__dot--sel { background: var(--tr-red); }
+
+/* ---------------- Booking form ---------------- */
+.tr-form {
+	display: grid;
+	gap: 14px;
+	background: #fff;
+	border: 1px solid var(--tr-gray-200);
+	border-radius: var(--tr-radius);
+	padding: 20px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.tr-form__row { display: grid; gap: 12px; }
+.tr-form__label {
+	display: grid;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--tr-dark);
+}
+.tr-form__input {
+	border: 1px solid var(--tr-gray-200);
+	border-radius: 8px;
+	padding: 10px 12px;
+	font: inherit;
+	color: var(--tr-dark);
+	background: #fff;
+}
+.tr-form__input:focus { outline: 2px solid var(--tr-red); outline-offset: 1px; border-color: var(--tr-red); }
+.tr-form__submit {
+	background: var(--tr-red);
+	color: #fff;
+	border: 0;
+	border-radius: var(--tr-radius);
+	padding: 14px 20px;
+	font-weight: 600;
+	font-size: 16px;
+	cursor: pointer;
+}
+.tr-form__submit:hover { background: var(--tr-red-dark); }
+.tr-form__status { margin: 0; font-size: 14px; min-height: 1.2em; }
+.tr-form__status--ok { color: #15803D; }
+.tr-form__status--err { color: #B91C1C; }
+
+@media (max-width: 520px) {
+	.tr-form__row { grid-template-columns: 1fr; }
+	.tr-cal { max-width: 100%; }
+}
