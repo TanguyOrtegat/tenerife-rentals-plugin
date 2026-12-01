@@ -46,7 +46,7 @@ function tr_render_meta_box($post) {
 		<tr><th><label for="tr_google_calendar_id">Google Calendar ID</label></th><td>
 			<input type="text" id="tr_google_calendar_id" name="tr_google_calendar_id" value="<?php echo esc_attr($g('tr_google_calendar_id')); ?>" class="regular-text" placeholder="appartment1@group.calendar.google.com">
 			<p class="description">Per-apartment override of the site-wide calendar list in Settings. Format: <code>xxx@group.calendar.google.com</code></p>
-		</td>
+		</td></tr>
 		<tr><th><label for="tr_map_embed">Map embed URL</label></th><td>
 			<input type="url" id="tr_map_embed" name="tr_map_embed" value="<?php echo esc_attr($g('tr_map_embed')); ?>" class="large-text">
 			<p class="description">Google Maps "Embed a map" URL, shown on the apartment page.</p>
@@ -82,8 +82,7 @@ function tr_save_meta($post_id) {
 			if ($field === 'tr_short_description') $value = sanitize_textarea_field($value);
 			elseif ($field === 'tr_map_embed')     $value = esc_url_raw($value);
 			else                                   $value = sanitize_text_field($value);
-			update_post_meta ($post_id, $field, $value);
-			update_post_meta ($post_id, $field, $value);
+			update_post_meta($post_id, $field, $value);
 		}
 	}
 
